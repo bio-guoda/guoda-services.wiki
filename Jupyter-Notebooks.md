@@ -8,6 +8,7 @@ Jupyter notebooks are currently available at [https://jupyter.idigbio.org](https
 | BHL  | 2017-01-01  | /guoda/data/bhl-20170101-0559.parquet  |
 | GBIF  | unk  | /guoda/data/gbif-idigbio.parquet  |
 | elevation | unk  | /guoda/data/elevation.parquet  |
+| [GloBI](http://globalbioticinteractions.org) | 2017-04-30 | /tmp/jhpoelen/globi.parquet |
 
 ## Working with files in HDFS
 
