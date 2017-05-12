@@ -69,6 +69,11 @@ We skip the group mapping and permissions layer and simply use user and world le
 
 | Path  | Mode  | Owner  | Use  | Notes  |
 |---|---|---|---|---|
-| /tmp  | 1777  | root  | temporary files  | sticky bit on, anyone can write and read but users can only delete and modify their own files  |
-|   |   |   |   |   |
-|   |   |   |   |   |
+| /guoda/datasets | 0755 | jenkins | released data sets | only jenkins can write, everyone can read | 
+| /home/ | 0
+| /home/<user dir> | 
+| /tmp  | 1777  | root  | temporary files  | sticky bit on, anyone can write and list contents but users can only read, delete and modify their own files (umask 0077) |
+
+### umask
+
+The umask is set to 0077 so all new files and directories created have the mask 0700. This means users can only read and write their own stuff.
