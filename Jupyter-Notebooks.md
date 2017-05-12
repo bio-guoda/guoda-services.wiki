@@ -17,6 +17,8 @@ A number of data sets are generated and stored on the HDFS file system. Below is
 | [GloBI](http://globalbioticinteractions.org) | 2017-04-30 | /tmp/jhpoelen/globi.parquet |
 | [GBIF Backbone taxonomy](http://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c) | 2017-05-05 | /tmp/jhpoelen/gbif-backbone.parquet |
 
+
+
 ## Working with files in HDFS
 
 Data sets for GUODA are stored on a clustered file system called HDFS. This data store is made available through libraries loaded into the Spark context in your Jupyter notebook. It is not available as a regular file system from the Python part of your programs.
@@ -57,3 +59,16 @@ This means you will have to do some extra work to list and move files in and out
     drwxr-xr-x   - hdfs supergroup          0 2016-11-19 23:58 hdfs://hdfscluster/guoda/data/idigbio-20161119.parquet
     drwxr-xr-x   - hdfs supergroup          0 2017-01-31 11:19 hdfs://hdfscluster/guoda/data/idigbio-20170130.parquet
     </pre>
+
+
+## HDFS Directory structure and permissions
+
+HDFS is mostly [POSIX-style](https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HdfsPermissionsGuide.html) but it does not maintain a uid/gid mapping nor does it have internal groups so users are mapped to groups externally. This is convenient because the string user name is what is used to check permissions so we don't have to maintain a consistent uid mapping across client machines.
+
+We skip the group mapping and permissions layer and simply use user and world level permissions:
+
+| Path  | Mode  | Owner  | Use  | Notes  |
+|---|---|---|---|---|
+| /tmp  | 1777  | root  | temporary files  | sticky bit on, anyone can write and read but users can only delete and modify their own files  |
+|   |   |   |   |   |
+|   |   |   |   |   |
