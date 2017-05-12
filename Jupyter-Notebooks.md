@@ -70,9 +70,9 @@ We skip the group mapping and permissions layer and simply use user and world le
 | Path  | Mode  | Owner  | Use  | Notes  |
 |---|---|---|---|---|
 | /guoda/data | 0755 | jenkins | released data sets | only jenkins can write, everyone can read | 
-| /home/ | 1777 | root | user homes | users can create any directory under here like tmp but should only create a single sub dir with their user name, left open like this to avoid needing a user homedir creation process that is sync'ed to client machines like the JupyterHub server |
+| /home/ | 1777 | hdfs | user homes | users can create any directory under here like tmp but should only create a single sub dir with their user name, left open like this to avoid needing a user homedir creation process that is sync'ed to client machines like the JupyterHub server |
 | /home/\<user dir\> | 0700 | \<user\> | user-specific files meant to be kept for a while |
-| /tmp  | 1777 | root | temporary files | sticky bit on, anyone can write and list contents but users can only read, delete and modify their own files (umask 0077) |
+| /tmp  | 1777 | hdfs | temporary files | sticky bit on, anyone can write and list contents but users can only read, delete and modify their own files (umask 0077) |
 
 ### umask
 
