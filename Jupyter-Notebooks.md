@@ -26,7 +26,11 @@ Data sets for GUODA are stored on a clustered file system called HDFS. This data
 This means you will have to do some extra work to list and move files in and out of HDFS. There are HDFS client tools available from the terminal provided through Jupyter.
 
 1. Access the idigbio jupyterhub instance at https://jupyter.idigbio.org (the first time will require github authentication)
-1. Open a new terminal (via the "new" dropdown on the home screen)
+1. Open a new terminal (via the "New" dropdown in upper right on the home screen)
+1. 
+
+
+#### Deprecated
 1. The hadoop script in `/usr/bin` has a problem accessing the `hadoop-config.sh` script, copy locally and modify:
     - `cp /usr/bin/hadoop .`
     - edit to fix the call to the `hadoop-config.sh` script to eliminate relative addressing, diff shown below:
