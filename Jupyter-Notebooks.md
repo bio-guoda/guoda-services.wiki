@@ -35,7 +35,7 @@ This all means you will have to do some extra work to list and move files in and
 1. You can work with files using the `hadoop fs` command. Arguments to this command follow the form of standard Linux file manipulation commands however the command and the arguments are prefaced with "-".
 
 | Command | Arguments to `hadoop fs` | Description |
-|---|---|
+|---|---|---|
 | List | `-ls /` | show the contents of the root directory, `/` can be replaced with any path |
 | List | `-ls -h /` | list, show file sizes in human units like MB and GB |
 | Disk usage | `-du -s /` | show how much disk space is used by the path given |
