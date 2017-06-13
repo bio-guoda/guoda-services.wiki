@@ -55,3 +55,5 @@ This all means you will have to do some extra work to list and move files in and
 More commands are described in the [Hadoop documentation](https://hadoop.apache.org/docs/r2.4.1/hadoop-project-dist/hadoop-common/FileSystemShell.html).
 
 
+***add explicit instructions here for closing the notebook, until there is janitorial service***
+
