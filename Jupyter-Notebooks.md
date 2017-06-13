@@ -39,7 +39,7 @@ This all means you will have to do some extra work to list and move files in and
 
 1. Access the idigbio jupyterhub instance at https://jupyter.idigbio.org (the first time will require github authentication)
 1. Select "Start my server"
-1. Open a new terminal (via the "New" dropdown in upper right on the home screen)
+1. Open a new terminal (via the "New" dropdown in upper right on the home screen) ****and then what? This is a menu listing two types of things, but I don't know what they are or how I can get from here to one of the files above****
 1. You can work with files using the `hadoop fs` command. Arguments to this command follow the form of standard Linux file manipulation commands however the command and the arguments are prefaced with "-".
 
 | Command | Arguments to `hadoop fs` | Description |
