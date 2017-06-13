@@ -10,7 +10,9 @@ A number of data sets are generated and stored on the HDFS file system. Below is
 
 | Source  |  Date |  Full Path of Latest |   
 |---|---|---|
-| iDigBio  | 2017-01-30  | /guoda/data/idigbio-20170130.parquet  |
+| iDigBio  | 2017-06-09  | /guoda/data/idigbio-20170609T073048.parquet  |
+| iDigBio 100k rows  | 2017-06-09  | /guoda/data/idigbio-20170609T073048-100k.parquet  |
+| iDigBio 1M rows | 2017-06-09  | /guoda/data/idigbio-20170609T073048-1M.parquet  |
 | BHL  | 2017-01-01  | /guoda/data/bhl-20170101-0559.parquet  |
 | GBIF  | unk  | /guoda/data/gbif-idigbio.parquet  |
 | elevation | unk  | /guoda/data/elevation.parquet  |
