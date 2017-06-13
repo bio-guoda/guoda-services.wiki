@@ -47,19 +47,3 @@ This all means you will have to do some extra work to list and move files in and
 More commands are described in the [Hadoop documentation](https://hadoop.apache.org/docs/r2.4.1/hadoop-project-dist/hadoop-common/FileSystemShell.html).
 
 
-## PLANNED - HDFS Directory structure and permissions
-
-HDFS is mostly [POSIX-style](https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HdfsPermissionsGuide.html) but it does not maintain a uid/gid mapping nor does it have internal groups so users are mapped to groups externally. This is convenient because the string user name is what is used to check permissions so we don't have to maintain a consistent uid mapping across client machines.
-
-We skip the group mapping and permissions layer and simply use user and world level permissions:
-
-| Path  | Mode  | Owner  | Use  | Notes  |
-|---|---|---|---|---|
-| /guoda/data | 0755 | jenkins | released data sets | only jenkins can write, everyone can read | 
-| /home/ | 1777 | hdfs | user homes | users can create any directory under here like tmp but should only create a single sub dir with their user name, left open like this to avoid needing a user homedir creation process that is sync'ed to client machines like the JupyterHub server |
-| /home/\<user dir\> | 0700 | \<user\> | user-specific files meant to be kept for a while |
-| /tmp  | 1777 | hdfs | temporary files | sticky bit on, anyone can write and list contents but users can only read, delete and modify their own files (umask 0077) |
-
-### umask
-
-The umask is set to 0077 so all new files and directories created have the mask 0700. This means users can only read and write their own stuff.
