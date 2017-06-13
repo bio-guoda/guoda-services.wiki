@@ -38,6 +38,7 @@ This all means you will have to do some extra work to list and move files in and
 #### HDFS Commands
 
 1. Access the idigbio jupyterhub instance at https://jupyter.idigbio.org (the first time will require github authentication)
+1. Select "Start my server"
 1. Open a new terminal (via the "New" dropdown in upper right on the home screen)
 1. You can work with files using the `hadoop fs` command. Arguments to this command follow the form of standard Linux file manipulation commands however the command and the arguments are prefaced with "-".
 
