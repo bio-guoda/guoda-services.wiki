@@ -21,51 +21,33 @@ A number of data sets are generated and stored on the HDFS file system. Below is
 
 ## Working with files in HDFS
 
+### About HDFS
 Data sets for GUODA are stored on a clustered file system called HDFS. This data store is made available through libraries loaded into the Spark context in your Jupyter notebook. It is not available as a regular file system from the Python part of your programs.
 
-This means you will have to do some extra work to list and move files in and out of HDFS. There are HDFS client tools available from the terminal provided through Jupyter.
+Spark also writes files to HDFS in parts, one for each partition of the data frame you are working on. If you plan to read the files back from HDFS using Spark, then this is fine as Spark will automatically read all the parts and assemble them. However if you want to copy the file, such as a CSV, to your home directory to work on or archive elsewhere then you will need to use the `-getmerge` to assemble the file.
+
+This all means you will have to do some extra work to list and move files in and out of HDFS. There are HDFS client tools available from the terminal provided through Jupyter.
+
+#### HDFS Commands
 
 1. Access the idigbio jupyterhub instance at https://jupyter.idigbio.org (the first time will require github authentication)
 1. Open a new terminal (via the "New" dropdown in upper right on the home screen)
-1. 
+1. You can work with files using the `hadoop fs` command. Arguments to this command follow the form of standard Linux file manipulation commands however the command and the arguments are prefaced with "-".
+
+| Command | Arguments to `hadoop fs` | Description |
+|---|---|
+| List | `-ls /` | show the contents of the root directory, `/` can be replaced with any path |
+| List | `-ls -h /` | list, show file sizes in human units like MB and GB |
+| Disk usage | `-du -s /` | show how much disk space is used by the path given |
+| Disk usage | `-du -s -h /*` | show how much disk space is used by each item under the path in human units |
+| Get | `-get <filename> <local filename>` | download the file to your home directory |
+| Get | `-getmerge <directory> <local file>` | download all files in the directory and append them together into one file in your home directory |
+| Put | `-put <local file> <directory>` | copy a file from your home directory into HDFS |
+
+More commands are described in the [Hadoop documentation](https://hadoop.apache.org/docs/r2.4.1/hadoop-project-dist/hadoop-common/FileSystemShell.html).
 
 
-#### Deprecated
-1. The hadoop script in `/usr/bin` has a problem accessing the `hadoop-config.sh` script, copy locally and modify:
-    - `cp /usr/bin/hadoop .`
-    - edit to fix the call to the `hadoop-config.sh` script to eliminate relative addressing, diff shown below:
-    <pre>
-    nickynicolson@idb-jupyter1:~$ diff /usr/bin/hadoop hadoop
-    26c26,27
-    &lt; . $HADOOP_LIBEXEC_DIR/hadoop-config.sh
-    \---
-    &gt; #. $HADOOP_LIBEXEC_DIR/hadoop-config.sh
-    &gt; . /usr/lib/hadoop-2.2.0/libexec/hadoop-config.sh
-    </pre>
-1. Now you should be able to list the files in hdfs, using your local hadoop script with the command: 
-
-    `./hadoop fs -ls hdfs://hdfscluster/guoda/data`
-    <pre>
-    Found 15 items 
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-01 22:34 hdfs://hdfscluster/guoda/data/bhl-1k-20160516.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-06 10:41 hdfs://hdfscluster/guoda/data/bhl-20160516-tf.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-01 21:20 hdfs://hdfscluster/guoda/data/bhl-20160516.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2017-01-31 18:48 hdfs://hdfscluster/guoda/data/bhl-20161201-0600.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2017-02-01 10:35 hdfs://hdfscluster/guoda/data/bhl-20170101-0559.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-04 22:50 hdfs://hdfscluster/guoda/data/bhl-tiny-20160516.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2017-01-31 12:24 hdfs://hdfscluster/guoda/data/elevation.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2017-02-28 09:53 hdfs://hdfscluster/guoda/data/elevation_compress.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-10-05 14:57 hdfs://hdfscluster/guoda/data/gbif-idigbio.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-10-25 16:12 hdfs://hdfscluster/guoda/data/idigbio-20161025.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-05 11:11 hdfs://hdfscluster/guoda/data/idigbio-20161119-100k.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-05 13:28 hdfs://hdfscluster/guoda/data/idigbio-20161119-tf-100k.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-12-05 14:46 hdfs://hdfscluster/guoda/data/idigbio-20161119-tf.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2016-11-19 23:58 hdfs://hdfscluster/guoda/data/idigbio-20161119.parquet
-    drwxr-xr-x   - hdfs supergroup          0 2017-01-31 11:19 hdfs://hdfscluster/guoda/data/idigbio-20170130.parquet
-    </pre>
-
-
-## HDFS Directory structure and permissions
+## PLANNED - HDFS Directory structure and permissions
 
 HDFS is mostly [POSIX-style](https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HdfsPermissionsGuide.html) but it does not maintain a uid/gid mapping nor does it have internal groups so users are mapped to groups externally. This is convenient because the string user name is what is used to check permissions so we don't have to maintain a consistent uid mapping across client machines.
 
