@@ -1,13 +1,25 @@
-# Working with files in HDFS
+# Working with files in Jupyter
 
-## About HDFS
-Data sets for GUODA are stored on a clustered file system called HDFS. This data store is made available through libraries loaded into the Spark context in your Jupyter notebook. It is not available as a regular file system from the Python part of your programs.
+Data sets for GUODA are stored on a clustered file system called HDFS. This data store is made available through libraries automatically loaded into the Spark context in your Jupyter notebook. HDFS is not available as a regular file system from the Python part of your programs, it is only available from Spark.
+
+For example, this will read a file from HDFS:
+
+```
+df = sqlContext.read.load("/guoda/data/idigbio-20170617T023307-100k.parquet")
+```
+
+But this code will give an error that there is no such file:
+
+```
+from os import listdir
+print(listdir("/guoda/data/idigbio-20170617T023307-100k.parquet"))
+```
 
 Spark also writes files to HDFS in parts, one for each partition of the data frame you are working on. If you plan to read the files back from HDFS using Spark, then this is fine as Spark will automatically read all the parts and assemble them. However if you want to copy the file, such as a CSV, to your home directory to work on or archive elsewhere then you will need to use the `-getmerge` to assemble the file.
 
 This all means you will have to do some extra work to list and move files in and out of HDFS. There are HDFS client tools available from the terminal provided through Jupyter.
 
-### HDFS Commands
+## HDFS Commands
 
 1. Access the idigbio jupyterhub instance at https://jupyter.idigbio.org (the first time will require github authentication)
 1. Select "Start my server"
