@@ -1,5 +1,8 @@
-### Jupyter Notebooks
-[Documentation](Jupyter-Notebooks)
-[FAQ](Jupyter-FAQ)
+### GUODA Services
+* [Home](/bio-guoda/guoda-services/wiki)
+* [News](News)
 
-[News](News)
+### Jupyter Notebooks
+* [Documentation](Jupyter-Notebooks)
+* [FAQ](Jupyter-FAQ)
+
