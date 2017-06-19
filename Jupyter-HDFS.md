@@ -1,5 +1,3 @@
-# Working with files in Jupyter
-
 Data sets for GUODA are stored on a clustered file system called HDFS. This data store is made available through libraries automatically loaded into the Spark context in your Jupyter notebook. HDFS is not available as a regular file system from the Python part of your programs, it is only available from Spark.
 
 For example, this will read a file from HDFS:
@@ -15,9 +13,13 @@ from os import listdir
 print(listdir("/guoda/data/idigbio-20170617T023307-100k.parquet"))
 ```
 
-Spark also writes files to HDFS in parts, one for each partition of the data frame you are working on. If you plan to read the files back from HDFS using Spark, then this is fine as Spark will automatically read all the parts and assemble them. However if you want to copy the file, such as a CSV, to your home directory to work on or archive elsewhere then you will need to use the `-getmerge` to assemble the file.
+# Working with files in Jupyter
 
-This all means you will have to do some extra work to list and move files in and out of HDFS. There are HDFS client tools available from the terminal provided through Jupyter.
+You will need to use the `hadoop` command from a terminal running on the Jupyter server to move files in and out of HDFS. You can copy files to the Jupyter server but pulling them from Github or downloading them via the command line from the internet (`wget` is a popular program for this). You can move files off the Jupyter hub server by uploading them as part of a repository to Github or with programs like `scp` or `sftp`.
+
+Spark writes files to HDFS in parts, one for each partition of the data frame you are working on. If you plan to read the files back from HDFS using Spark, then this is fine as Spark will automatically read all the parts and assemble them. However if you want to copy the file, such as a CSV, to your home directory to work on or archive elsewhere then you will need to use the `-getmerge` to assemble the file.
+
+This all means you will have to do some extra work to list and move files in and out of HDFS.
 
 ## HDFS Commands
 
