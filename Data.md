@@ -3,3 +3,14 @@ Most data in GUODA is stored as [Apache Parquet](https://parquet.apache.org/) fi
 Parquet files are built from several sources. For iDigBio, the data is read directly from the Elastic Search indexes that power the portal and API because GUODA and iDigBio happen to be hosted in the same data center. For many other data sets, Darwin Core archives are downloaded regularly and converted into parquets.
 
 The code for collecting and formatting some data sets is in the [guoda-datasets](https://github.com/bio-guoda/guoda-datasets) repository. You can view the status of data set download operations on the [GUODA Jenkins server](http://archive.guoda.bio/).
+
+## Current data sources
+
+(Not complete)
+
+1. Biodiversity Heritage Library
+1. GBIF
+1. iDigBio
+1. iNaturalist
+1. NEON
+1. Reef Life Survey
