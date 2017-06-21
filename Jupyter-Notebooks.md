@@ -14,6 +14,7 @@ This is an alpha pre-release service. It may be down at times or not work right.
 1. Navigate to the Examples directory by clicking on it.
 1. Navigate to the collection_date_graph directory
 1. We suggest you start by clicking on the 01_iDigBio_Specimens_Collected_Over_Time.ipynb file to launch the Jupyter notebook and read through its contents to start learning how Jupyter and Spark work together.
+1. When you're done, please choose **File | Close and halt** on the menu in your notebook. This frees up the cluster resources for other users.
 
 ## Available data sets
 
