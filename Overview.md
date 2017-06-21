@@ -12,6 +12,10 @@ The main processing technology we use is [Apache Spark](https://spark.apache.org
 
 ### HDFS
 
+GUODO data is stored in [Hadoop File System](https://www.ibm.com/analytics/us/en/technology/hadoop/hdfs/) (HDFS). This is a distributed parallel file system that provides high performance for reading and writing data used by Spark.
+
+Spark is aware of HDFS and where the various parts of files live relative to where Spark is running its work. It will attempt to access HDFS data from the local machine first thus minimizing the amount of network transfer needed by HDFS.
+
 ## Hardware
 
 The cluster is currently one IBM H series blade chassis filled with (14) HS22 blades each with 8 cores and 24 GB of memory. The storage is integrated with these machines and consists of 1 TB of space per node. The services the cluster provides are available on UF's campus research network (CRN) which is connected to Internet2 at 10 Gbps and to the commodity internet at 1 Gbps.
