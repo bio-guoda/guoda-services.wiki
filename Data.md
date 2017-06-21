@@ -1,1 +1,1 @@
-Placeholder
+Most data in GUODA is stored as [Apache Parquet](https://parquet.apache.org/) files on our HDFS file system. The parquet file format stores data similar to data frames from Python or R programming. They are a single tabular data structure however each column can contain both simple and complex structure such as numbers, strings, dates, lists, dictionaries, and structs. This data storage format has data types unlike CSV files so parsed dates and numbers can be manipulated immediately after loading.
