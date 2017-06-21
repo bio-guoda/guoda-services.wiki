@@ -6,4 +6,4 @@ The GUODA infrastructure is a server cluster and software stack hosted by the [A
 
 The cluster is currently one IBM H series blade chassis filled with (14) HS22 blades each with 8 cores and 24 GB of memory. The storage is integrated with these machines and consists of 1 TB of space per node. The services the cluster provides are available on UF's campus research network (CRN) which is connected to Internet2 at 10 Gbps and to the commodity internet at 1 Gbps.
 
-By modern standards, this is a very small cluster. However, with a total of 112 cores and 336 GB of memory it is significanty larger that machines available to the collections community and it is about 3 times larger than the largest biodiversity data set typically used.
+By modern standards, this is a very small cluster. However, with a total of 112 cores and 336 GB of memory it is significantly larger that machines available to the collections community and it is about 3 times larger than the largest biodiversity data set typically used.
