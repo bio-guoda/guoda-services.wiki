@@ -1,1 +1,5 @@
 Most data in GUODA is stored as [Apache Parquet](https://parquet.apache.org/) files on our HDFS file system. The parquet file format stores data similar to data frames from Python or R programming. They are a single tabular data structure however each column can contain both simple and complex structure such as numbers, strings, dates, lists, dictionaries, and structs. This data storage format has data types unlike CSV files so parsed dates and numbers can be manipulated immediately after loading.
+
+Parquet files are built from several sources. For iDigBio, the data is read directly from the Elastic Search indexes that power the portal and API because GUODA and iDigBio happen to be hosted in the same data center. For many other data sets, Darwin Core archives are downloaded regularly and converted into parquets.
+
+The code for collecting and formatting some data sets is in the [guoda-datasets](https://github.com/bio-guoda/guoda-datasets) repository. You can view the status of data set download operations on the [GUODA Jenkins server](http://archive.guoda.bio/).
