@@ -2,6 +2,16 @@ The GUODA infrastructure is a server cluster and software stack hosted by the [A
 
 ## Software
 
+### Mesos
+
+We run [Apache Mesos](http://mesos.apache.org/) as a scheduler and process manager for the cluster. This allows us to run both long-running applications like API servers and database caches as well as batch-style jobs like Spark. Mesos is a clustered process manager and will allocate resources dynamically across the cluster in response to resource requests by processes.
+
+### Spark
+
+The main processing technology we use is [Apache Spark](https://spark.apache.org/). Spark is a distributed processing engine that can be considered as a modern replacement for Hadoop MapReduce. The GUODA services are interfaces to running Spark jobs, whether through public APIs, jobs submitted by users, or through Jupyter notebooks.
+
+### HDFS
+
 ## Hardware
 
 The cluster is currently one IBM H series blade chassis filled with (14) HS22 blades each with 8 cores and 24 GB of memory. The storage is integrated with these machines and consists of 1 TB of space per node. The services the cluster provides are available on UF's campus research network (CRN) which is connected to Internet2 at 10 Gbps and to the commodity internet at 1 Gbps.
