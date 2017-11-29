@@ -14,3 +14,8 @@ The code for collecting and formatting some data sets is in the [guoda-datasets]
 1. iNaturalist
 1. NEON
 1. Reef Life Survey
+1. eMammal
+1. Maryland Department of Natural Resources (Freshwater Fisheries Program)
+1. Maryland Biodiversity Project (introduced species)
+1. USGS NAS (Non-indigenous Aquatic Species)
+1. USGS BISON (Biodiversity Information Serving Our Nation)
