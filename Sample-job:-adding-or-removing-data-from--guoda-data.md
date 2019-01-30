@@ -13,9 +13,12 @@ To add a new version of a data source:
 * verify the contents of the archive. It should resemble a DarwinCore archive and include a meta file and a table of occurrence data
 * copy the meta file and occurrences file into a temporary directory
 
-`$ wget http://editors.eol.org/eol_php_code/applications/content_server/resources/usgs-nas.zip`</br>
+`$ wget http://editors.eol.org/eol_php_code/applications/content_server/resources/usgs-nas.zip`
+
 `$ unzip -l gbif-observations-dwca.zip`
+
 `$ unzip -p gbif-observations-dwca.zip meta.xml | hdfs dfs -put - /tmp/dwca/newresource/meta.xml`
+
 `$ unzip -p gbif-observations-dwca.zip observations.txt| hdfs dfs -put - /tmp/dwca/newresource/observations.txt`
 
 You can make a parquet file of this data either in the shared hdfs space:
