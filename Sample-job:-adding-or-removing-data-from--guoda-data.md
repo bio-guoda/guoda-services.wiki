@@ -1,14 +1,16 @@
 This example can be executed from a Jupyter terminal (or other kinds of consoles?????)
 
-The biodiversity occurrence data underlying the [Fresh Data](http://gimmefreshdata.github.io) service (and possibly other services, I'm fuzzy on that) is in hdfs:///guoda/data/gbif-idigbio.parquet. To browse the data sources:
+The biodiversity occurrence data underlying the [Fresh Data](http://gimmefreshdata.github.io) service (and possibly other services, I'm fuzzy on that) is in hdfs:///guoda/data/gbif-idigbio.parquet. 
+
+**To browse the data sources:**
 
 `$ hdfs dfs -ls /guoda/data/gbif-idigbio.parquet`
 
-To browse the last few versions of a given data source, eg:
+**To browse the last few versions of a given data source, eg:**
 
 `$ hdfs dfs -ls /guoda/data/gbif-idigbio.parquet/source=usgsnias `
 
-To add a new version of a data source:
+**To add a new version of a data source:**
 * import the data archive from its public location. Several source files that update regularly are listed in the [Fresh Data](https://github.com/gimmefreshdata) repository
 * verify the contents of the archive. It should resemble a DarwinCore archive and include a meta file and a table of occurrence data
 * copy the meta file and occurrences file into a temporary directory
@@ -34,17 +36,19 @@ To add a new version of a data source:
                                                     
 `$ spark-shell --jars iDigBio-LD-assembly-1.5.9.jar --class DarwinCoreToParquet hdfs:///tmp/dwca/newresource/meta.xml`  _<-- This will run the job. Use this command every time_
 
-When the parquet is ready, you'll see it in your temporary directory. To check, 
+**When the parquet is ready, you'll see it in your temporary directory. To check,** 
 
 `$ hdfs dfs -ls /tmp/dwca/newresource`
 
-Make a new subdirectory with a datestamp in the appropriate data source's directory, and copy the new parquet into it:
+**Make a new subdirectory with a datestamp in the appropriate data source's directory, and copy the new parquet into it:**
 
 `$ hdfs dfs -mkdir /guoda/data/gbif-idigbio.parquet/source=usgsnias/date=20190130`
 
 `$ hdfs dfs -cp /tmp/dwca/newresource/observations.txt.parquet/* /guoda/data/gbif-idigbio.parquet/source=usgsnias/date=20190130`
 
-It's a good idea to now remove unneeded files. Current practice is to retain the latest three versions of each data source, so delete older versions if appropriate:
+**It's a good idea to now remove unneeded files.** 
+
+Current practice is to retain the latest three versions of each data source, so delete older versions if appropriate:
 
 `$ hdfs dfs -ls /guoda/data/gbif-idigbio.parquet/source=usgsnias`
 
