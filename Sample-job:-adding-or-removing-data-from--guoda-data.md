@@ -36,7 +36,7 @@ The biodiversity occurrence data underlying the [Fresh Data](http://gimmefreshda
                                                     
 `$ spark-shell --jars iDigBio-LD-assembly-1.5.9.jar --class DarwinCoreToParquet hdfs:///tmp/dwca/newresource/meta.xml`  _<-- This will run the job. Use this command every time_
 
-**When the parquet is ready, you'll see it in your temporary directory. To check,** 
+**When the parquet is ready, you'll see it in your temporary directory. To check:** 
 
 `$ hdfs dfs -ls /tmp/dwca/newresource`
 
