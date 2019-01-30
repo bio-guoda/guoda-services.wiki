@@ -26,8 +26,7 @@ You can make a parquet file of this data either in the shared hdfs space:
 `
 $ [??????That command that adds makeparquet.json, and possibly submitjob.sh, to your home directory]`
  . _<-- This will place the necessary files in your home directory. You only need to do it once_
-`$ curl -X POST http://mesos07.acis.ufl.edu:7077/v1/submissions/create --header "Content-Type:application/json;charset=UTF-8" --data @makeparquet.json _<-- This will run the job. Use this command every time_
-`
+`$ curl -X POST http://mesos07.acis.ufl.edu:7077/v1/submissions/create --header "Content-Type:application/json;charset=UTF-8" --data @makeparquet.json` _<-- This will run the job. Use this command every time_
 
 or locally on your own server (what is a better description for this space????), if the hdfs is oversubscribed and refuses your job:
 
