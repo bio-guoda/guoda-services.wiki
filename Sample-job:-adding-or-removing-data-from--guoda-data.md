@@ -2,11 +2,11 @@ This example can be executed from a Jupyter terminal (or other kinds of consoles
 
 The biodiversity occurrence data underlying the [Fresh Data](http://gimmefreshdata.github.io) service (and possibly other services, I'm fuzzy on that) is in hdfs:///guoda/data/gbif-idigbio.parquet. To browse the data sources:
 
-`hdfs dfs -ls /guoda/data/gbif-idigbio.parquet`
+`$ hdfs dfs -ls /guoda/data/gbif-idigbio.parquet`
 
 To browse the last few versions of a given data source, eg:
 
-`hdfs dfs -ls /guoda/data/gbif-idigbio.parquet/source=usgsnias `
+`$ hdfs dfs -ls /guoda/data/gbif-idigbio.parquet/source=usgsnias `
 
 To add a new version of a data source:
 * import the data archive from its public location. Several source files that update regularly are listed in the [Fresh Data](https://github.com/gimmefreshdata) repository
