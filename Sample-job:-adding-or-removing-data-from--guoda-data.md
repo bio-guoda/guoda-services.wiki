@@ -21,14 +21,14 @@ To add a new version of a data source:
 
 `$ unzip -p gbif-observations-dwca.zip observations.txt| hdfs dfs -put - /tmp/dwca/newresource/observations.txt`
 
-You can make a parquet file of this data either in the shared hdfs space:
+**You can make a parquet file of this data either in the shared hdfs space:**
 
 `$ [??????That command that adds makeparquet.json, and possibly submitjob.sh, to your home directory]`
  . _<-- This will place the necessary files in your home directory. You only need to do it once_
 
 `$ curl -X POST http://mesos07.acis.ufl.edu:7077/v1/submissions/create --header "Content-Type:application/json;charset=UTF-8" --data @makeparquet.json` _<-- This will run the job. Use this command every time_
 
-or locally on your own server (what is a better description for this space????), if the hdfs is oversubscribed and refuses your job:
+**or locally on your own server (what is a better description for this space????), if the hdfs is oversubscribed and refuses your job:**
 
 `$ wget https://s3-us-west-2.amazonaws.com/guoda/idigbio-spark/iDigBio-LD-assembly-1.5.9.jar` _<-- This will place the necessary files in your home directory. You only need to do it once_
                                                     
@@ -38,7 +38,7 @@ When the parquet is ready, you'll see it in your temporary directory. To check,
 
 `$ hdfs dfs -ls /tmp/dwca/newresource`
 
-Make a new subdirectory with a datestamp in the appropriate directory, and copy the new parquet into it:
+Make a new subdirectory with a datestamp in the appropriate data source's directory, and copy the new parquet into it:
 
 `$ hdfs dfs -mkdir /guoda/data/gbif-idigbio.parquet/source=usgsnias/date=20190130`
 
