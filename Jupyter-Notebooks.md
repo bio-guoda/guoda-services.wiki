@@ -24,12 +24,12 @@ The 100k and 1M row subsets contain a semi-random sampling of the larger data se
 
 | Source  |  Date |  Full Path of Latest |   
 |---|---|---|
-| iDigBio  | 2017-06-09  | /guoda/data/idigbio-20170609T073048.parquet  |
-| iDigBio 100k rows  | 2017-06-09  | /guoda/data/idigbio-20170609T073048-100k.parquet  |
-| iDigBio 1M rows | 2017-06-09  | /guoda/data/idigbio-20170609T073048-1M.parquet  |
-| iDigBio Media Records | 2017-06-11 | /guoda/data/idigbio-media-20170611T154222.parquet |
-| iDigBio Media Records 100k rows | 2017-06-11 | /guoda/data/idigbio-media-20170611T154222-100k.parquet |
-| iDigBio Media Records 1M rows| 2017-06-11 | /guoda/data/idigbio-media-20170611T154222-1M.parquet |
+| iDigBio  | 2017-06-09  | /guoda/data/idigbio-20190426T013311.parquet  |
+| iDigBio 100k rows  | 2017-06-09  | /guoda/data/idigbio-20190426T013311-100k.parquet  |
+| iDigBio 1M rows | 2017-06-09  | /guoda/data/idigbio-20190426T013311-1M.parquet  |
+| iDigBio Media Records | 2017-06-11 | /guoda/data/idigbio-media-20190425T013235.parquet |
+| iDigBio Media Records 100k rows | 2017-06-11 | /guoda/data/idigbio-media-20190425T013235-100k.parquet |
+| iDigBio Media Records 1M rows| 2017-06-11 | /guoda/data/idigbio-media-20190425T013235-1M.parquet |
 | BHL  | 2017-01-01  | /guoda/data/bhl-20170101-0559.parquet  |
 | GBIF  | unk  | /guoda/data/gbif-idigbio.parquet  |
 | elevation | unk  | /guoda/data/elevation.parquet  |
